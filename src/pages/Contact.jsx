@@ -26,7 +26,7 @@ export default function Contact() {
           </p>
           <dl className="reach">
             <Detail label="Email" value={site.email} href={`mailto:${site.email}`} />
-            <Detail label="Phone" value={site.phone} href={`tel:${site.phone.replace(/[^+\d]/g, '')}`} />
+            <Detail label="Phone" value={site.phone} href={`tel:+1${site.phone.replace(/\D/g, '')}`} />
             <Detail label="Office" value={site.address} />
           </dl>
         </div>
