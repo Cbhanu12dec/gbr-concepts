@@ -8,6 +8,11 @@
     <link rel="icon" href="/favicon.png" />
   </head>
   <body>
+    <!-- Netlify reads this copy of the form at deploy time. The visible form is src/components/ContactForm.jsx;
+         keep the field names the same in both. -->
+    <form id="netlify-contact" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" /><input name="name" /><input type="email" name="email" /><input name="organization" /><input name="topic" /><textarea name="message"></textarea>
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

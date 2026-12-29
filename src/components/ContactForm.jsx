@@ -6,6 +6,10 @@ const EMPTY = { name: '', email: '', organization: '', topic: services[0].title,
 const TOPICS = [...services.map((s) => s.title), 'Working at GBR Concepts', 'Something else'];
 const DRAFT = 'gbr-draft';
 
+// Netlify strips data-netlify from the form in index.html once form detection is on.
+// While the attribute is still there, nothing would receive a submission, so we use email instead.
+const formIsConnected = () => !document.querySelector('#netlify-contact[data-netlify]');
+
 function readDraft() {
   try {
     return { ...EMPTY, ...JSON.parse(sessionStorage.getItem(DRAFT) || '{}') };
@@ -30,29 +34,28 @@ export default function ContactForm() {
 
   async function submit(e) {
     e.preventDefault();
-    if (site.formEndpoint) {
-      setSending(true);
-      setNote('Sending…');
-      try {
-        const res = await fetch(site.formEndpoint, {
-          method: 'POST',
-          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify(form),
-        });
-        if (!res.ok) throw new Error(res.status);
-        setForm(EMPTY);
-        setNote('Message sent. We will reply to the email address you gave.');
-      } catch {
-        setNote(
-          `The message was not sent. Check your connection and try again${site.email ? `, or email ${site.email}` : ''}.`,
-        );
-      }
-      setSending(false);
-    } else if (site.email) {
+    if (!formIsConnected()) {
       const body = `${form.message}\n\n${form.name}\n${form.organization}\n${form.email}`;
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`Website enquiry: ${form.topic}`)}&body=${encodeURIComponent(body)}`;
       setNote(`Your email app should open with this message. If it doesn’t, write to ${site.email}.`);
-    } else setNote('Preview only: this form is not connected to an inbox yet, so nothing was sent.');
+      return;
+    }
+    setSending(true);
+    setNote('Sending…');
+    try {
+      const botField = new FormData(e.target).get('bot-field');
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ 'form-name': 'contact', 'bot-field': botField, ...form }).toString(),
+      });
+      if (!res.ok) throw new Error(res.status);
+      setForm(EMPTY);
+      setNote('Message sent. We will reply to the email address you gave.');
+    } catch {
+      setNote(`The message was not sent. Try again, or email ${site.email}.`);
+    }
+    setSending(false);
   }
 
   return (
@@ -81,6 +84,12 @@ export default function ContactForm() {
         What do you need?
         <textarea {...field('message')} required />
       </label>
+      <p hidden>
+        <label>
+          Leave this empty
+          <input name="bot-field" tabIndex={-1} autoComplete="off" />
+        </label>
+      </p>
       <p id="note" className="wide" role="status">
         {note}
       </p>

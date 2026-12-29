@@ -1,8 +1,7 @@
-// Fill this in before launch.
+// Company details shown on the site. Leave a value empty to hide it.
 export const site = {
-  email: '', // inbox that should receive enquiries
+  email: 'info@gbrconceptsllc.com',
   phone: '',
   address: '',
-  formEndpoint: '', // URL that accepts a POST (Formspree, Basin, your own server)
   jobs: [], // { title: 'Data Engineer', details: 'Remote, contract' }
 };

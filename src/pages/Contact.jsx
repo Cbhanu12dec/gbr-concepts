@@ -4,10 +4,11 @@ import { site } from '../site.config.js';
 import { usePageTitle } from '../usePageTitle.js';
 
 function Detail({ label, value, href }) {
+  if (!value) return null;
   return (
     <div>
       <dt>{label}</dt>
-      <dd>{!value ? <span className="todo">{label} to be added</span> : href ? <a href={href}>{value}</a> : value}</dd>
+      <dd>{href ? <a href={href}>{value}</a> : value}</dd>
     </div>
   );
 }

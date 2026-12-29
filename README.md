@@ -12,7 +12,7 @@ Needs Node.js 20.19 or newer.
 
 ## Edit it
 
-- `src/site.config.js`: email, phone, address, form endpoint and job openings. Fill this in before launch.
+- `src/site.config.js`: email, phone, address and job openings. Empty values are hidden.
 - `src/data/services.js`: the services listed on the Services page.
 - `src/pages/`: the text of each page.
 - `src/components/`: menu, footer, animated hero, slider, form.
@@ -22,3 +22,8 @@ Needs Node.js 20.19 or newer.
 
 Build command `npm run build`, output folder `dist`. Every address must fall back to `index.html`;
 `public/_redirects` (Netlify) and `vercel.json` (Vercel) already do this.
+
+## Contact form
+
+Messages go through Netlify Forms. In Netlify, turn on form detection under Forms, redeploy, then add an
+email notification for the `contact` form. Until detection is on, the form opens the visitor's email app instead.
