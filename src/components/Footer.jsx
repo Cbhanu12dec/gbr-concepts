@@ -21,6 +21,13 @@ export default function Footer() {
             </ul>
           </div>
           <div>
+            <h2>Legal</h2>
+            <ul>
+              <li><Link to="/privacy-policy">Privacy Policy</Link></li>
+              <li><Link to="/terms-of-service">Terms of Service</Link></li>
+            </ul>
+          </div>
+          <div>
             <h2>Get in touch</h2>
             <ul>
               {site.email && <li><a href={emailLink}>{site.email}</a></li>}
@@ -31,13 +38,7 @@ export default function Footer() {
             )}
           </div>
         </div>
-        <div className="legal">
-          <p>© {new Date().getFullYear()} GBR Concepts LLC</p>
-          <p>
-            <Link to="/privacy-policy">Privacy Policy</Link>
-            <Link to="/terms-of-service">Terms of Service</Link>
-          </p>
-        </div>
+        <p className="legal">© {new Date().getFullYear()} GBR Concepts LLC</p>
       </div>
     </footer>
   );
