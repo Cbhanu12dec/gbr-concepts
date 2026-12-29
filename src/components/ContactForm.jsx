@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { site } from '../site.config.js';
-import { services } from '../data/services.js';
+import { CAREERS_TOPIC, services } from '../data/services.js';
 
 const EMPTY = { name: '', email: '', organization: '', topic: services[0].title, message: '' };
-const TOPICS = [...services.map((s) => s.title), 'Working at GBR Concepts', 'Something else'];
+const TOPICS = [...services.map((s) => s.title), CAREERS_TOPIC, 'Something else'];
 const DRAFT = 'gbr-draft';
 
 // Netlify strips data-netlify from the form in index.html once form detection is on.
@@ -19,7 +20,8 @@ function readDraft() {
 }
 
 export default function ContactForm() {
-  const [form, setForm] = useState(readDraft); // an unsent draft survives a page reload
+  const { state } = useLocation(); // the Careers page preselects its topic
+  const [form, setForm] = useState(() => ({ ...readDraft(), ...(state?.topic && { topic: state.topic }) })); // an unsent draft survives a page reload
   const [note, setNote] = useState('');
   const [sending, setSending] = useState(false);
   const field = (name) => ({ name, value: form[name], onChange: (e) => setForm({ ...form, [name]: e.target.value }) });
@@ -92,6 +94,9 @@ export default function ContactForm() {
       </p>
       <p id="note" className="wide" role="status">
         {note}
+      </p>
+      <p className="wide small">
+        We use these details to answer you. See our <Link to="/privacy-policy">Privacy Policy</Link>.
       </p>
       <button className="btn blue" type="submit" disabled={sending}>
         Send message

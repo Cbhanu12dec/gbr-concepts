@@ -7,6 +7,8 @@ import Services from './pages/Services.jsx';
 import About from './pages/About.jsx';
 import Careers from './pages/Careers.jsx';
 import Contact from './pages/Contact.jsx';
+import Privacy from './pages/Privacy.jsx';
+import Terms from './pages/Terms.jsx';
 import NotFound from './pages/NotFound.jsx';
 import './styles.css';
 
@@ -19,6 +21,8 @@ const router = createBrowserRouter([
       { path: '/about', element: <About /> },
       { path: '/careers', element: <Careers /> },
       { path: '/contact', element: <Contact /> },
+      { path: '/privacy-policy', element: <Privacy /> },
+      { path: '/terms-of-service', element: <Terms /> },
       { path: '*', element: <NotFound /> },
     ],
   },

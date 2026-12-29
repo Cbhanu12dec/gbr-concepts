@@ -1,5 +1,4 @@
 import PageTop from '../components/PageTop.jsx';
-import { usePageTitle } from '../usePageTitle.js';
 
 const PROMISES = [
   ['One person answers for the result', 'Every project has a named lead, from the first call to handover.'],
@@ -9,7 +8,6 @@ const PROMISES = [
 ];
 
 export default function About() {
-  usePageTitle('About');
   return (
     <>
       <PageTop title="About GBR Concepts">
@@ -28,7 +26,7 @@ export default function About() {
               replacement, and they are there when your staff take it over.
             </p>
             <p>
-              We work with public agencies and with growing and mid-size companies, on projects ranging from a short
+              We are set up to serve public agencies and growing or mid-size companies, on projects ranging from a short
               technical review to a full platform replacement.
             </p>
           </div>

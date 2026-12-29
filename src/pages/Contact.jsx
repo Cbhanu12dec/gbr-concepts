@@ -1,7 +1,6 @@
 import ContactForm from '../components/ContactForm.jsx';
 import Slashes from '../components/Slashes.jsx';
-import { site } from '../site.config.js';
-import { usePageTitle } from '../usePageTitle.js';
+import { emailLink, phoneLink, site } from '../site.config.js';
 
 function Detail({ label, value, href }) {
   if (!value) return null;
@@ -14,7 +13,6 @@ function Detail({ label, value, href }) {
 }
 
 export default function Contact() {
-  usePageTitle('Contact');
   return (
     <section className="talk">
       <Slashes />
@@ -25,9 +23,9 @@ export default function Contact() {
             Tell us what you have, what you need and when you need it. A rough description is enough to start.
           </p>
           <dl className="reach">
-            <Detail label="Email" value={site.email} href={`mailto:${site.email}`} />
-            <Detail label="Phone" value={site.phone} href={`tel:+1${site.phone.replace(/\D/g, '')}`} />
-            <Detail label="Office" value={site.address} />
+            <Detail label="Email" value={site.email} href={emailLink} />
+            <Detail label="Phone" value={site.phone} href={phoneLink} />
+            <Detail label="Office" value={site.address.length > 0 && site.address.map((line) => <span key={line}>{line}</span>)} />
           </dl>
         </div>
         <ContactForm />

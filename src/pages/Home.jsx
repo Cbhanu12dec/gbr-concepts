@@ -4,7 +4,6 @@ import GlassStack from '../components/GlassStack.jsx';
 import HeroCanvas from '../components/HeroCanvas.jsx';
 import ModernizeSlider from '../components/ModernizeSlider.jsx';
 import ProcessSteps from '../components/ProcessSteps.jsx';
-import { usePageTitle } from '../usePageTitle.js';
 
 const OFFERS = [
   {
@@ -48,7 +47,6 @@ const OFFERS = [
 ];
 
 export default function Home() {
-  usePageTitle();
   return (
     <>
       <section className="hero onblue">
@@ -118,7 +116,7 @@ export default function Home() {
 
       <section className="sec" style={{ paddingBottom: 'clamp(56px,7vw,96px)' }}>
         <div className="in">
-          <h2>Who we work with</h2>
+          <h2>Who our services are for</h2>
           <div className="who">
             <div>
               <svg viewBox="0 0 200 160" aria-hidden="true">

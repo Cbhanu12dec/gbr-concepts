@@ -1,3 +1,5 @@
+export const CAREERS_TOPIC = 'Working at GBR Concepts';
+
 export const services = [
   {
     id: 'delivery',

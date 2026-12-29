@@ -13,6 +13,7 @@ Needs Node.js 20.19 or newer.
 ## Edit it
 
 - `src/site.config.js`: email, phone, address and job openings. Empty values are hidden.
+- `src/pages/Privacy.jsx`, `src/pages/Terms.jsx`: legal pages. Update `legalUpdated` in the config when they change.
 - `src/data/services.js`: the services listed on the Services page.
 - `src/pages/`: the text of each page.
 - `src/components/`: menu, footer, animated hero, slider, form.
@@ -20,8 +21,9 @@ Needs Node.js 20.19 or newer.
 
 ## Host it
 
-Build command `npm run build`, output folder `dist`. Every address must fall back to `index.html`;
-`public/_redirects` (Netlify) and `vercel.json` (Vercel) already do this.
+Build command `npm run build`, output folder `dist`. The build writes one HTML file per page plus `404.html` and
+`sitemap.xml`. To add a page, add its route in `src/main.jsx`, its details in `src/data/pages.js` and a line in
+`public/_redirects`.
 
 ## Contact form
 

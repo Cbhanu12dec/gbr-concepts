@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import logo from '../assets/logo.svg';
+import { emailLink, phoneLink, site } from '../site.config.js';
+
 export default function Footer() {
   return (
     <footer>
@@ -10,29 +12,32 @@ export default function Footer() {
             <p>IT consulting: project delivery, systems modernization and staff augmentation.</p>
           </div>
           <div>
-            <h3>Company</h3>
+            <h2>Company</h2>
             <ul>
-              <li>
-                <Link to="/about">About</Link>
-              </li>
-              <li>
-                <Link to="/services">Services</Link>
-              </li>
-              <li>
-                <Link to="/careers">Careers</Link>
-              </li>
+              <li><Link to="/services">Services</Link></li>
+              <li><Link to="/about">About</Link></li>
+              <li><Link to="/careers">Careers</Link></li>
+              <li><Link to="/contact">Contact us</Link></li>
             </ul>
           </div>
           <div>
-            <h3>Get in touch</h3>
+            <h2>Get in touch</h2>
             <ul>
-              <li>
-                <Link to="/contact">Contact us</Link>
-              </li>
+              {site.email && <li><a href={emailLink}>{site.email}</a></li>}
+              {site.phone && <li><a href={phoneLink}>{site.phone}</a></li>}
             </ul>
+            {site.address.length > 0 && (
+              <address>{site.address.map((line) => <span key={line}>{line}</span>)}</address>
+            )}
           </div>
         </div>
-        <p className="legal">© {new Date().getFullYear()} GBR Concepts LLC</p>
+        <div className="legal">
+          <p>© {new Date().getFullYear()} GBR Concepts LLC</p>
+          <p>
+            <Link to="/privacy-policy">Privacy Policy</Link>
+            <Link to="/terms-of-service">Terms of Service</Link>
+          </p>
+        </div>
       </div>
     </footer>
   );

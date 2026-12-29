@@ -1,7 +1,6 @@
 import GlassSheet from '../components/GlassSheet.jsx';
 import PageTop from '../components/PageTop.jsx';
 import { services } from '../data/services.js';
-import { usePageTitle } from '../usePageTitle.js';
 
 const ENGAGEMENTS = [
   ['Fixed scope', 'A defined result for an agreed price, paid by milestone.', 'projects with clear requirements.'],
@@ -18,7 +17,6 @@ const ENGAGEMENTS = [
 ];
 
 export default function Services() {
-  usePageTitle('Services');
   return (
     <>
       <PageTop title="Services">

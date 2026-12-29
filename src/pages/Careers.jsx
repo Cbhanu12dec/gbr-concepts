@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import PageTop from '../components/PageTop.jsx';
+import { CAREERS_TOPIC } from '../data/services.js';
 import { site } from '../site.config.js';
-import { usePageTitle } from '../usePageTitle.js';
 
 const SKILLS = [
   ['Software development', 'Back end, front end, mobile'],
@@ -13,7 +13,6 @@ const SKILLS = [
 ];
 
 export default function Careers() {
-  usePageTitle('Careers');
   return (
     <>
       <PageTop title="Careers">For technical people who like seeing a project all the way through.</PageTop>
@@ -27,7 +26,7 @@ export default function Careers() {
                   <h3>{j.title}</h3>
                   <p>{j.details}</p>
                 </div>
-                <Link className="btn blue" to="/contact">
+                <Link className="btn blue" to="/contact" state={{ topic: CAREERS_TOPIC }}>
                   Apply
                 </Link>
               </div>
@@ -36,7 +35,7 @@ export default function Careers() {
               <div className="none">
                 <h3>No positions are listed right now</h3>
                 <p>Send us your background and we will contact you when a role matches.</p>
-                <Link className="btn blue" to="/contact">
+                <Link className="btn blue" to="/contact" state={{ topic: CAREERS_TOPIC }}>
                   Introduce yourself
                 </Link>
               </div>
