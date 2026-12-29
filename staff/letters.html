@@ -7,6 +7,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Archivo;src:url({{FONT}}) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:"Letter Serif";src:url({{TINOS400}}) format("woff2");font-weight:400}@font-face{font-family:"Letter Serif";src:url({{TINOS700}}) format("woff2");font-weight:700}
+@font-face{font-family:"Letter Sans";src:url({{CARLITO400}}) format("woff2");font-weight:400}@font-face{font-family:"Letter Sans";src:url({{CARLITO700}}) format("woff2");font-weight:700}
 :root{--navy:#012650;--blue:#0471dd;--link:#0355a8;--body:#22384f;--soft:#4b6078;--pale:#e9f1f9}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color-scheme:light;background:#d5e0eb;color:#0a2342;font:16px/1.5 Archivo,Arial,sans-serif}
@@ -32,27 +34,27 @@ textarea{min-height:88px;resize:vertical}#f-body{min-height:220px}
 .view{padding:28px;overflow:hidden}#fit{transform-origin:0 0;width:816px}
 @media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.panel{height:auto;position:static}.do{position:static;margin-bottom:-20px}.view{padding:16px}}
 /* ---- the sheet: US Letter at 96 px per inch ---- */
-.page{position:relative;width:816px;height:1056px;background:#fff;color:#10202f;overflow:hidden;margin-bottom:26px;box-shadow:0 12px 34px -14px #01265080;font-size:10.5pt;line-height:1.5}
+.page{position:relative;width:816px;height:1056px;background:#fff;color:#10202f;overflow:hidden;margin-bottom:26px;box-shadow:0 12px 34px -14px #01265080;font:11.5pt/1.38 "Letter Serif","Times New Roman",serif}.sans .page{font:11pt/1.4 "Letter Sans",Calibri,sans-serif}
 .top,.bot{position:absolute;left:0;width:816px;display:block}.top{top:0}.bot{bottom:0}
 .lg{position:absolute;left:72px;top:44px;width:250px}
-.ct{position:absolute;right:72px;top:43px;text-align:right;font-size:9pt;line-height:1.5;color:#22384f}
-.ct b{display:block;font-size:10pt;font-stretch:112%;font-weight:680;color:var(--navy)}
+.ct{position:absolute;right:72px;top:43px;text-align:right;font-size:9.5pt;line-height:1.42;color:#22384f}
+.ct b{display:block;font-size:11pt;font-weight:700;color:var(--navy)}
 .wm{position:absolute;left:158px;top:415px;width:500px}
-.ft{position:absolute;left:72px;right:200px;bottom:29px;font-size:8.5pt;color:#22384f;white-space:nowrap}.ft b{color:var(--navy)}
-.no{position:absolute;right:34px;bottom:14px;width:110px;text-align:right;font-size:8.5pt;font-weight:600;color:#fff}
-.txt{position:absolute;left:72px;right:72px;top:158px;height:790px}
+.ft{position:absolute;left:72px;right:200px;bottom:28px;font-size:9.5pt;color:#22384f;white-space:nowrap}.ft b{color:var(--navy)}
+.no{position:absolute;right:34px;bottom:14px;width:110px;text-align:right;font-size:9pt;font-weight:700;color:#fff}
+.txt{position:absolute;left:72px;right:72px;top:158px;height:816px}
 .txt>*{position:relative;margin-bottom:11px}
 .txt [contenteditable]:hover{background:#0471dd0f}.txt [contenteditable]:focus{outline:2px solid #0471dd80;outline-offset:3px}
-.t{font-size:15pt;font-stretch:114%;font-weight:700;color:var(--navy);text-align:center;line-height:1.2;padding:6px 0 8px}
-.s{font-size:11.5pt;font-weight:700;color:var(--navy);padding-top:5px;margin-bottom:6px!important}
-.meta{display:flex;justify-content:space-between;gap:24px;font-weight:600}.meta div:last-child{text-align:right}
-.to>span{display:block;white-space:pre-line}
-.kv{display:grid;grid-template-columns:150px 1fr;border-top:1px solid #7e9fc0}.kv>*{padding:5px 0;border-bottom:1px solid #cddeeb}.kv dt{color:#22384f}.kv dd{font-weight:650}
-.n{display:grid;grid-template-columns:28px 1fr}.n{margin-bottom:8px!important}.v[data-k=signerPhone]{white-space:nowrap}.n i{font-style:normal;font-weight:650;color:var(--navy)}
+.t{font-size:15pt;font-weight:700;color:var(--navy);text-align:center;line-height:1.2;padding:6px 0 8px}
+.s{font-size:1em;font-weight:700;color:var(--navy);padding-top:5px;margin-bottom:6px!important}
+.meta{display:flex;justify-content:space-between;gap:24px;font-weight:700}.meta div:last-child{text-align:right}
+.txt .p,.txt .n>div{text-align:justify;hyphens:manual}.parties{display:grid;grid-template-columns:1fr 1fr;gap:44px}.parties div{white-space:pre-line}.to>span{display:block;white-space:pre-line}
+.kv{display:grid;grid-template-columns:150px 1fr;border-top:1px solid #7e9fc0}.kv>*{padding:5px 0;border-bottom:1px solid #cddeeb}.kv dt{color:#22384f}.kv dd{font-weight:700}
+.n{display:grid;grid-template-columns:28px 1fr}.n{margin-bottom:8px!important}.v[data-k=signerPhone]{white-space:nowrap}.n i{font-style:normal;font-weight:700;color:var(--navy)}
 .sg{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding-top:6px}.sg.one{grid-template-columns:1fr}
 .sg .l{border-bottom:1px solid #10202f;height:40px;margin-bottom:5px;max-width:290px}.sg b{display:block}.sg span{display:block}.sg .d{margin-top:12px;display:flex;align-items:end;gap:8px;max-width:290px}.sg .d::after{content:"";flex:1;border-bottom:1px solid #10202f}
 .v.e{background:#ffe9b8;border-radius:3px;padding:0 3px}
-@media print{@page{size:letter;margin:0}body{background:#fff}.panel{display:none}.app{display:block}.view{padding:0;overflow:visible;height:auto!important}#fit{transform:none!important}
+@media print{@page{size:letter;margin:0}body{background:#fff}.panel{display:none}.app{display:block}.view{padding:0;overflow:visible;height:auto!important}#fit{transform:none!important;margin:0!important}
 .page{margin:0;box-shadow:none;break-after:page;break-inside:avoid}.page:last-child{break-after:auto}.v.e{background:none;padding:0}
 .page,.page *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
@@ -77,6 +79,7 @@ const CO={name:'GBR Concepts LLC',street:'5900 Balcones Drive, Ste 100',city:'Au
 
 /* ---- fields: id -> [label, type, starting value or options, full width] ---- */
 const F={
+ font:['Letter font','select',['Times New Roman style','Calibri style'],1],
  ein:['Company EIN','text',''],ev:['Enrolled in E-Verify?','select',['Yes','No']],everify:['E-Verify company ID','text',''],signer:['Signed by','text',''],signerTitle:['Their title','text',''],signerPhone:['Their phone','text',CO.phone],signerEmail:['Their email','text',CO.email],
  date:['Letter date','date','today'],sal:['Title','select',['','Mr.','Ms.','Mx.','Dr.']],name:['Employee full name','text','',1],addr:['Employee address','area','',1],
  job:['Job title','text','',1],type:['Employment type','select',['Full-time','Part-time','Contract']],start:['Start date','date',''],end:['Last working day','date',''],
@@ -84,7 +87,7 @@ const F={
  place:['Work location','text','',1],boss:['Reports to','text','',1],benefits:['Benefits','area','',1],notice:['Notice period','select',['two weeks','three weeks','four weeks']],
  months:['Client restriction','select',['12 months','6 months','24 months']],reply:['Reply needed by','date',''],duties:['Main duties','area','',1],
  to:['Addressed to','text','To whom it may concern',1],subject:['Subject','text','',1],body:['Letter text','area','',1]};
-const COMPANY=['signer','signerTitle','signerPhone','signerEmail','ein','ev','everify'];
+const COMPANY=['font','signer','signerTitle','signerPhone','signerEmail','ein','ev','everify'];
 
 /* ---- letters. {field} is filled in from the form ---- */
 const meta=['meta','<div>{date}</div><div>Company EIN: {ein}<span class="ev"><br>E-Verify company ID: {everify}</span></div>'];
@@ -92,62 +95,63 @@ const day=['meta','<div>{date}</div>'];
 const to=['to','<span>{full}</span><span>{addr}</span>'];
 const sign=['one'],both=['both'];
 const LETTERS={
-offer:{label:'Offer letter',use:['date','sal','name','addr','job','type','start','pay','per','sched','place','boss','benefits','notice','months','reply'],make:[meta,['t','Offer of Employment'],to,
+offer:{label:'Offer letter',use:['date','sal','name','job','type','start','pay','per','sched','place','boss','benefits','notice','months','reply'],make:[meta,['t','OFFER LETTER'],
+ ['kv',[['Name','{full}'],['Job title','{job} ({type})'],['Salary','{pay} per {per}, paid {sched}'],['Start date','{start}'],['Work location','{place}'],['Reports to','{boss}'],['Benefits','{benefits}']]],
  ['p','Dear {name},'],
- ['p',`We are pleased to offer you the position of {job} with ${CO.name} (“the Company”). The main terms are below.`],
- ['kv',[['Position','{job}'],['Employment type','{type}'],['Start date','{start}'],['Pay','{pay} per {per}, paid {sched}, less required deductions'],['Work location','{place}'],['Reports to','{boss}'],['Benefits','{benefits}']]],
- ['s','Conditions of this offer'],
- ['p','This offer depends on your completing Form I-9 and showing documents that prove your identity and your right to work in the United States.<span class="ev"> The Company takes part in E-Verify.</span>'],
- ['p','You will also be asked to sign the Company’s Employment Agreement. If that agreement and this letter differ, the agreement applies.'],
- ['s','Ending employment'],
- ['p','Employment with the Company is at will. Either you or the Company may end it at any time, for any lawful reason. We ask that whoever ends it gives {notice} of written notice where possible. This request does not change the at-will nature of the employment.'],
- ['s','Confidential information and clients'],
- ['p','You agree to protect confidential information belonging to the Company and its clients, both during and after your employment, and to use it only for your work.'],
- ['p','For {months} after your employment ends, you agree not to take direct or indirect employment with a Company client you were assigned to, unless the Company agrees in writing.'],
- ['p','Nothing in this letter limits your right to discuss your own pay, benefits or working conditions, or to report a concern to a government agency.'],
- ['s','Accepting this offer'],
- ['p',`To accept, please sign below and return this letter to {signerEmail} by {reply}. Please keep a copy for your records. We look forward to working with you.`],both]},
+ ['p',`We are pleased to offer {full} employment as a <b>{job}</b> with ${CO.name} (“the Company”), starting on {start}.`],
+ ['p','<b>Conditions of this offer:</b> This offer depends on {name} completing Form I-9 and showing documents that prove identity and the right to work in the United States.<span class="ev"> The Company takes part in E-Verify.</span> {name} will also be asked to sign the Company’s Employment Agreement. If that agreement and this letter differ, the agreement applies.'],
+ ['p','<b>Ending employment:</b> Employment is at will. Either {name} or the Company may end it at any time, for any lawful reason. We ask that whoever ends it gives {notice} of written notice where possible. This request does not change the at-will nature of the employment.'],
+ ['p','<b>Confidential information:</b> {name} agrees to protect confidential information belonging to the Company and its clients, during and after employment, and to use it only for assigned work.'],
+ ['p','<b>Clients:</b> For {months} after employment ends, {name} agrees not to take direct or indirect employment with a Company client {name} was assigned to, unless the Company agrees in writing.'],
+ ['p','<b>Protected rights:</b> Nothing in this letter limits the right of {name} to discuss pay, benefits or working conditions, or to report a concern to a government agency.'],
+ ['p',`We believe {name} will make an important contribution to ${CO.name}, and the team looks forward to working together. To accept this offer, please sign below and return this letter to {signerEmail} by {reply}. Please keep a copy for your records.`],
+ ['s','Acceptance of offer'],
+ ['p',`I, {name}, accept the position of {job} with ${CO.name} on the terms in this letter.`],both]},
 welcome:{label:'Welcome letter',use:['date','sal','name','addr','job','start','place','boss'],make:[day,to,['t','Welcome to GBR Concepts'],
  ['p','Dear {name},'],['p',`Welcome to ${CO.name}. We are glad you chose to work with us, and we look forward to your joining as {job} on {start}.`],
  ['p','You will report to {boss}, and your work location will be {place}. Your offer letter and employment agreement set out the terms of your role. Please keep copies of both.'],
- ['p','On your first day, please bring original documents that show your identity and your right to work in the United States, so that we can complete Form I-9 with you.'],
+ ['p','On or before your first day, please have ready the original documents that show your identity and your right to work in the United States, so that we can complete Form I-9 with you. We will tell you how to present them if you work remotely.'],
  ['p','We want this to be a good place to work. If something could be better, please tell us. You can reach me at {signerPhone} or {signerEmail} with any question before or after you start.'],
  ['p','Congratulations, and welcome to the team.'],sign]},
-agreement:{label:'Employment agreement',use:['date','sal','name','addr','job','start','pay','per','sched','benefits','notice','months','duties'],make:[['t','Employment Agreement'],
- ['p',`This Employment Agreement is made on {date} between ${CO.name} (“the Company”), ${CO.street}, ${CO.city}, and {full} (“the Employee”), {addrline}.`],
- ['n','<b>Position.</b> The Company employs the Employee as {job}, starting on {start}. The main duties are: {duties}. The Company may change these duties to suit the needs of the business.'],
- ['n','<b>Pay.</b> The Company will pay the Employee {pay} per {per}, paid {sched} by direct deposit, less deductions required by law.'],
+agreement:{label:'Employment agreement',use:['date','sal','name','addr','job','start','pay','per','sched','benefits','notice','months','duties'],make:[['t','EMPLOYMENT AGREEMENT'],
+ ['p',`This Employment Agreement is made on {date} between ${CO.name} (“the Company”) and {full} (“the Employee”).`],
+ ['parties',`<div><b>EMPLOYER:</b>\n${CO.name}\n${CO.street}\n${CO.city}</div><div><b>EMPLOYEE:</b>\n{name}\n{addr}</div>`],
+ ['p',`{name} agrees to work for ${CO.name} as a <b>{job}</b>, starting on {start}, on the terms below.`],
+ ['s','ACCEPTANCE OF CONTRACT'],
+ ['p',`I, {name}, accept employment with ${CO.name} on the following terms and conditions.`],
+ ['n','<b>Duties.</b> The main duties of {name} are: {duties}. The Company may change these duties to suit the needs of the business.'],
+ ['n','<b>Pay.</b> The Company will pay {name} <b>{pay}</b> per {per}, paid {sched} by direct deposit, less deductions required by law.'],
  ['n','<b>Benefits.</b> {benefits}.'],
- ['n','<b>Business expenses.</b> The Company will reimburse reasonable business expenses, including approved travel, when the Employee has approval in advance and provides receipts.'],
- ['n','<b>Client assignments.</b> The Employee may be assigned to work for the Company’s clients. The Employee will follow the client’s reasonable site, safety and conduct rules, and remains an employee of the Company at all times.'],
- ['n','<b>Confidential information.</b> The Employee will protect confidential information belonging to the Company and its clients, use it only for assigned work, and return it when employment ends.'],
- ['n','<b>Work product.</b> Work the Employee creates within the scope of this employment, including software, documents and inventions, belongs to the Company or its client as their contract provides. The Employee assigns to the Company any rights needed to give effect to this.'],
- ['n','<b>Other work.</b> While employed, the Employee will not take other work that conflicts with this role or with a client assignment, unless the Company agrees in writing.'],
- ['n','<b>Clients after employment.</b> For {months} after employment ends, the Employee will not work directly or indirectly for a Company client the Employee was assigned to during the last 12 months of employment, unless the Company agrees in writing.'],
- ['n','<b>Ending employment.</b> Employment is at will. Either side may end it at any time, for any lawful reason. Each side is asked to give {notice} of written notice where possible, and the Employee will help hand over work in progress.'],
- ['n','<b>Protected rights.</b> Nothing in this agreement stops the Employee from discussing pay, benefits or working conditions, or from reporting a concern to a government agency.'],
+ ['n','<b>Business expenses.</b> The Company will reimburse {name} for reasonable business expenses, including approved travel, when they are approved in advance and supported by receipts.'],
+ ['n','<b>Client assignments.</b> {name} may be assigned to work for the Company’s clients. {name} will follow the client’s reasonable site, safety and conduct rules, and remains an employee of the Company at all times.'],
+ ['n','<b>Confidential information.</b> {name} will protect confidential information belonging to the Company and its clients, use it only for assigned work, and return it when employment ends.'],
+ ['n','<b>Work product.</b> Work that {name} creates within the scope of this employment, including software, documents and inventions, belongs to the Company or its client as their contract provides. {name} assigns to the Company any rights needed to give effect to this.'],
+ ['n','<b>Other work.</b> While employed, {name} will not take other work that conflicts with this role or with a client assignment, unless the Company agrees in writing.'],
+ ['n','<b>Clients after employment.</b> For {months} after employment ends, {name} will not work directly or indirectly for a Company client {name} was assigned to during the last 12 months of employment, unless the Company agrees in writing.'],
+ ['n','<b>Ending employment.</b> Employment is at will. Either side may end it at any time, for any lawful reason. Each side is asked to give {notice} of written notice where possible, and {name} will help hand over work in progress.'],
+ ['n','<b>Protected rights.</b> Nothing in this agreement stops {name} from discussing pay, benefits or working conditions, or from reporting a concern to a government agency.'],
  ['n','<b>General terms.</b> The laws of the State of Texas govern this agreement. It may be changed only in writing signed by both sides. If one part cannot be enforced, the rest still applies.'],
- ['p','By signing below, both sides confirm that they have read, understood and agree to this agreement.'],both]},
-control:{label:'Supervision and control statement',use:['date','sal','name','job','boss','place'],make:[meta,['t','Supervision and Right to Control'],
- ['p',`This statement describes how ${CO.name} (“the Company”) supervises the work of {full} (“the Employee”), {job}, whose work location is {place}.`],
- ['n','The Employee works under the supervision and control of the Company for as long as the Company employs the Employee.'],
- ['n','The Employee’s supervisor at the Company is {boss}. The Employee will speak or write to the supervisor at least once a week about progress on assigned work.'],
- ['n','The Company supervises and monitors the Employee’s work, and may ask for regular written reports.'],
- ['n','The Employee may be asked to assist the staff of other companies. Only the Company has the right to control the Employee’s day-to-day work.'],
- ['n','When the Employee works at a client’s location, the Employee continues to report to the Company’s supervisor.'],
- ['n','Only the Company hires and pays the Employee, and only the Company may end the employment.'],
- ['n','The Company reviews the Employee’s performance regularly, based on the work produced.'],
- ['n','The Company provides the tools and equipment the work requires, including a computer, where they are not already available at the work location.'],
- ['n','The Company may assign additional duties to the Employee.'],
- ['n','The Company decides the Employee’s working hours, length of assignment, benefits and method of payment, and whether to hire anyone to assist the Employee.'],
- ['p','By signing below, both sides confirm that this statement is accurate.'],both]},
-verify:{label:'Employment verification (current employee)',use:['date','to','sal','name','job','type','start','duties'],make:[meta,['t','Employment Verification'],['p','{to},'],
+ ['p','I, {name}, have read and understood this agreement, and I agree to its terms.'],both]},
+control:{label:'Supervision and control statement',use:['date','sal','name','job','boss','place'],make:[meta,['t',`${CO.name} Right of Control over {name} (Employee)`],
+ ['p',`{full} is employed by ${CO.name} (“the Company”) as a {job}. The work location is {place}.`],
+ ['n','{name} works under the supervision and control of the Company for as long as {name} is employed by the Company.'],
+ ['n','The supervisor of {name} at the Company is {boss}. {name} will speak or write to the supervisor at least once a week about progress on assigned work.'],
+ ['n','The Company supervises and monitors the work of {name}, and may ask {name} for regular written reports.'],
+ ['n','{name} may be asked to assist the staff of other companies. Only the Company has the right to control the work of {name} day to day.'],
+ ['n','When {name} works at a client’s location, {name} continues to report to the Company’s supervisor.'],
+ ['n','Only the Company hires and pays {name}, and only the Company may end the employment of {name}.'],
+ ['n','The Company reviews the performance of {name} regularly, based on the work produced.'],
+ ['n','The Company provides {name} with the tools and equipment the work requires, including a computer, where they are not already available at the work location.'],
+ ['n','The Company may assign additional duties to {name}.'],
+ ['n','The Company decides the working hours, length of assignment, benefits and method of payment for {name}, and whether to hire anyone to assist {name}.'],
+ ['p','By signing below, {name} and the Company confirm that this statement is accurate.'],both]},
+verify:{label:'Employment verification (current employee)',use:['date','to','sal','name','job','type','start','duties'],make:[meta,['t','{to}'],['p','<b>Subject:</b> Employment verification of {full}'],
  ['p',`This letter confirms that {full} is currently employed by ${CO.name} as {job}. This is a {typelow} position, and the employment began on {start}.`],
- ['p','The main duties of the role are: {duties}.'],['p','If you need more information, please contact me at {signerPhone} or {signerEmail}.'],sign]},
-relieve:{label:'Relieving letter (former employee)',use:['date','to','sal','name','job','start','end','duties'],make:[meta,['t','Relieving Letter and Confirmation of Employment'],['p','{to},'],
+ ['p','As a {job}, {name} is responsible for: {duties}.'],['p','If you need more information, please contact me at {signerPhone} or {signerEmail}.'],sign]},
+relieve:{label:'Relieving letter (former employee)',use:['date','to','sal','name','job','start','end','duties'],make:[meta,['t','{to}'],['p','<b>Subject:</b> Relieving letter and confirmation of employment of {full}'],
  ['p',`This letter confirms that {full} was employed by ${CO.name} as {job} from {start} to {end}.`],
  ['p','The last working day was {end}, and {full} has been relieved of all duties with the Company from the close of business on that date.'],
- ['p','The main duties of the role were: {duties}.'],['p','We thank {name} for the work done during this time and wish {name} well.'],
+ ['p','As a {job}, {name} was responsible for: {duties}.'],['p','We thank {name} for the work done during this time and wish {name} well.'],
  ['p','If you need more information, please contact me at {signerPhone} or {signerEmail}.'],sign]},
 blank:{label:'Blank letterhead',use:['date','to','subject','body'],make:[day,['p','{to},'],['p','<b>Subject: {subject}</b>'],['body'],sign]}
 };
@@ -174,7 +178,7 @@ const val=k=>{const v=(V[k]||'').trim();
 const LABEL={full:'Employee full name',addrline:'Employee address',typelow:'Employment type',pay:'Pay'};
 const blankName=k=>'['+(LABEL[k]||F[k][0])+']';
 const paint=()=>{const miss=new Set();document.querySelectorAll('.v').forEach(s=>{if(s.closest('.ev[hidden]'))return;const v=val(s.dataset.k);s.textContent=v||blankName(s.dataset.k);s.classList.toggle('e',!v);if(!v)miss.add(blankName(s.dataset.k).slice(1,-1))});
- const l=$('#left');l.className=miss.size?'warn':'ok';l.textContent=miss.size?`Still blank: ${[...miss].join(', ')}`:'Every field is filled in.';return miss.size};
+ const l=$('#left');l.className=miss.size?'warn':'ok';l.textContent=miss.size?`Still blank: ${[...miss].join(', ')}`:'Every field is filled in.';const b=$('#pdf');b.textContent='Print or save as PDF';delete b.dataset.sure;return miss.size};
 
 /* ---- build and paginate ---- */
 const span=h=>h.replace(/\{(\w+)\}/g,(m,k)=>`<span class="v" data-k="${k}"></span>`);
@@ -194,7 +198,7 @@ const TOP='<svg class="top" viewBox="0 0 816 150" height="150" aria-hidden="true
 const BOT='<svg class="bot" viewBox="0 0 816 72" height="72" aria-hidden="true"><path fill="#7e9fc0" d="M72 12h530v1.500H72z"/><path fill="#012650" d="M679 34h137v38H663.600z"/><path fill="#0471dd" d="M645 34h22l-15.400 38h-22zM613 34h16l-15.400 38h-16z"/></svg>';
 function sheet(){const p=document.createElement('section');p.className='page';
  p.innerHTML=`${TOP}<img class="wm" src="{{MARK}}" alt=""><img class="lg" src="{{LOGO}}" alt="${CO.name}"><div class="ct"><b>${CO.name}</b>${CO.street}, ${CO.city}<br>${CO.phone}<br>${CO.email} | ${CO.web}</div><div class="txt"></div>${BOT}<div class="ft"><b>${CO.name}</b> | ${CO.street}, ${CO.city}</div><div class="no"></div>`;return p}
-function flow(){const fit=$('#fit');fit.replaceChildren();let box;
+function flow(){const fit=$('#fit');fit.classList.toggle('sans',V.font.startsWith('Calibri'));fit.replaceChildren();let box;
  const next=()=>{const p=sheet();fit.append(p);box=p.querySelector('.txt')};next();
  paintInto(blocks);
  blocks.forEach((b,i)=>{box.append(b);if(b.offsetTop+b.offsetHeight>box.clientHeight&&box.children.length>1){
@@ -223,9 +227,11 @@ $('#clear').onclick=()=>{V={...V,...fresh()};keep();sets();build()};
 const title=document.title;
 addEventListener('beforeprint',()=>{document.title=[CO.name,LETTERS[kind].label.replace(/ \(.*/,''),V.name.trim()].filter(Boolean).join(' - ')});
 addEventListener('afterprint',()=>{document.title=title;scale()});
-$('#pdf').onclick=()=>{document.activeElement?.blur();print()};
+$('#pdf').onclick=()=>{document.activeElement?.blur();const b=$('#pdf'),sure=b.dataset.sure,left=paint();
+ if(left&&!sure){b.dataset.sure='1';b.textContent=`Print anyway with ${left} ${left===1?'blank':'blanks'}`;$('#left').textContent='Fill these in first, or they will print as [blanks]: '+$('#left').textContent.replace('Still blank: ','');return}
+ print()};
 new ResizeObserver(scale).observe($('#view'));
-sets();document.fonts.load('16px Archivo').finally(build);
+sets();Promise.all(['16px Archivo','16px "Letter Serif"','bold 16px "Letter Serif"','16px "Letter Sans"','bold 16px "Letter Sans"'].map(f=>document.fonts.load(f))).finally(build);
 }
 </script>
 </body>
