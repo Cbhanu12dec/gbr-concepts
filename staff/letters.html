@@ -84,8 +84,8 @@ const F={
  date:['Letter date','date','today'],sal:['Title','select',['','Mr.','Ms.','Mx.','Dr.']],name:['Employee full name','text','',1],addr:['Employee address','area','',1],
  job:['Job title','text','',1],type:['Employment type','select',['Full-time','Part-time','Contract']],start:['Start date','date',''],end:['Last working day','date',''],
  pay:['Pay (for example $90,000)','text',''],per:['Paid per','select',['year','hour']],sched:['Pay schedule','select',['monthly','twice a month','every two weeks','weekly']],
- place:['Work location','text','',1],boss:['Reports to','text','',1],benefits:['Benefits','area','',1],notice:['Notice period','select',['two weeks','three weeks','four weeks']],
- months:['Client restriction','select',['12 months','6 months','24 months']],reply:['Reply needed by','date',''],duties:['Main duties','area','',1],
+ place:['Work location','text','',1],notice:['Notice period','select',['three weeks','two weeks','four weeks']],
+ months:['Client restriction','select',['one year','6 months','two years']],duties:['Main duties','area','',1],
  to:['Addressed to','text','To whom it may concern',1],subject:['Subject','text','',1],body:['Letter text','area','',1]};
 const COMPANY=['font','signer','signerTitle','signerPhone','signerEmail','ein','ev','everify'];
 
@@ -94,26 +94,38 @@ const meta=['meta','<div>{date}</div><div>Company EIN: {ein}<span class="ev"><br
 const day=['meta','<div>{date}</div>'];
 const to=['to','<span>{full}</span><span>{addr}</span>'];
 const sign=['one'],both=['both'];
+const CONTROL=[
+ ['n','{name} acknowledges that {name} will work under the supervision and control of the Company throughout the time {name} is employed by the Company.'],
+ ['n','{name} will call or otherwise communicate directly with a Company supervisor at least once a week about progress on the assigned work.'],
+ ['n','The work of {name} will be supervised and monitored by the Company’s Technical Manager. {name} will be asked to submit regular reports about the work to the Technical Manager.'],
+ ['n','{name} acknowledges that, although {name} may be called on to assist the employees of other companies, only the Company has the right to control the work of {name} on a day-to-day basis.'],
+ ['n','If {name} is assigned to a client site, {name} will report to the Company’s supervisor for that site.'],
+ ['n','{name} acknowledges that only the Company has hired {name}, will pay {name}, and has the right to end the employment of {name}.'],
+ ['n','{name} will have regular progress and performance reviews with a Company supervisor, based on the work produced. Continued employment depends on those reviews.'],
+ ['n','The Company will provide {name} with the tools and equipment this position requires, including a computer, if they are not already available at the work site.'],
+ ['n','The Company keeps the full right to assign additional duties to {name} at any time.'],
+ ['n','The Company keeps full discretion over when and how long {name} will work, employee benefits, the method of payment, and the right to hire and pay any assistants {name} may need.']];
 const LETTERS={
-offer:{label:'Offer letter',use:['date','sal','name','job','type','start','pay','per','sched','place','boss','benefits','notice','months','reply'],make:[meta,['t','OFFER LETTER'],
- ['kv',[['Name','{full}'],['Job title','{job} ({type})'],['Salary','{pay} per {per}, paid {sched}'],['Start date','{start}'],['Work location','{place}'],['Reports to','{boss}'],['Benefits','{benefits}']]],
- ['p','Dear {name},'],
- ['p',`We are pleased to offer {full} employment as a <b>{job}</b> with ${CO.name} (“the Company”), starting on {start}.`],
- ['p','<b>Conditions of this offer:</b> This offer depends on {name} completing Form I-9 and showing documents that prove identity and the right to work in the United States.<span class="ev"> The Company takes part in E-Verify.</span> {name} will also be asked to sign the Company’s Employment Agreement. If that agreement and this letter differ, the agreement applies.'],
- ['p','<b>Ending employment:</b> Employment is at will. Either {name} or the Company may end it at any time, for any lawful reason. We ask that whoever ends it gives {notice} of written notice where possible. This request does not change the at-will nature of the employment.'],
- ['p','<b>Confidential information:</b> {name} agrees to protect confidential information belonging to the Company and its clients, during and after employment, and to use it only for assigned work.'],
- ['p','<b>Clients:</b> For {months} after employment ends, {name} agrees not to take direct or indirect employment with a Company client {name} was assigned to, unless the Company agrees in writing.'],
- ['p','<b>Protected rights:</b> Nothing in this letter limits the right of {name} to discuss pay, benefits or working conditions, or to report a concern to a government agency.'],
- ['p',`We believe {name} will make an important contribution to ${CO.name}, and the team looks forward to working together. To accept this offer, please sign below and return this letter to {signerEmail} by {reply}. Please keep a copy for your records.`],
- ['s','Acceptance of offer'],
- ['p',`I, {name}, accept the position of {job} with ${CO.name} on the terms in this letter.`],both]},
-welcome:{label:'Welcome letter',use:['date','sal','name','addr','job','start','place','boss'],make:[day,to,['t','Welcome to GBR Concepts'],
+offer:{label:'Offer letter',use:['date','sal','name','job','start','pay','per','notice','months'],make:[meta,['t','OFFER LETTER'],
+ ['kv',[['Name','{full}'],['Job title','{job}'],['Salary','{pay} per {per}'],['Start date','{start}']]],
+ ['p',`We are pleased to offer {name} employment as a <b>{job}</b> with ${CO.name} (“the Company”).`],
+ ['p',`<b>Terms and conditions of employment:</b> {name} is expected to sign the ${CO.name} standard Employment Agreement. Employment is at will, and either party is asked to give {notice} of written notice before ending it. This offer also depends on {name} completing Form I-9 and showing documents that prove identity and the right to work in the United States.<span class="ev"> The Company takes part in E-Verify.</span>`],
+ ['p','During employment and for {months} after it ends, {name} will not accept direct or indirect employment with a Company client {name} was assigned to, unless the Company gives written approval.'],
+ ['p','{name} will not disclose information that the Company or its clients treat as confidential and proprietary to any third party, firm or corporation, or use it for personal benefit, and will take care to prevent its disclosure.'],
+ ['p','{name} will not disclose the fee rates or hourly rates the Company charges its clients, directly or indirectly, to a client or any other party without the Company’s written consent.'],
+ ['p','{name} will bring any concern about salary, benefits, relocation or other employment matters to the Company, and will not ask the client or a consulting company to resolve it. Nothing in this letter limits the right of {name} to discuss pay, benefits or working conditions with co-workers or others, or to report a concern to a government agency.'],
+ ['p','<b>Signature of acknowledgement:</b> By signing this letter, {name} agrees to comply with all of the above terms and conditions, and understands that breaking them may have legal consequences.'],
+ ['p',`We believe that ${CO.name} will provide {name} with challenging and rewarding opportunities as we build our business together, and that the contributions of {name} will be important to the overall success of the Company.`],
+ ['p',`The leadership team and I look forward to {name} joining ${CO.name}. If the terms in this letter meet your approval, please accept this offer by signing below and returning the letter by email to {signerEmail} or by mail to our office. You may keep a copy of the signed letter for your records.`],both,
+ ['brk',''],['t',`${CO.name} Right of Control over {name} (Employee)`],
+ ['p',`In this statement, “the Company” means ${CO.name}.`],...CONTROL,['emp']]},
+welcome:{label:'Welcome letter',use:['date','sal','name','addr','job','start','place'],make:[day,to,['t','Welcome to GBR Concepts'],
  ['p','Dear {name},'],['p',`Welcome to ${CO.name}. We are glad you chose to work with us, and we look forward to your joining as {job} on {start}.`],
- ['p','You will report to {boss}, and your work location will be {place}. Your offer letter and employment agreement set out the terms of your role. Please keep copies of both.'],
+ ['p','Your work location will be {place}. Your offer letter and employment agreement set out the terms of your role. Please keep copies of both.'],
  ['p','On or before your first day, please have ready the original documents that show your identity and your right to work in the United States, so that we can complete Form I-9 with you. We will tell you how to present them if you work remotely.'],
  ['p','We want this to be a good place to work. If something could be better, please tell us. You can reach me at {signerPhone} or {signerEmail} with any question before or after you start.'],
  ['p','Congratulations, and welcome to the team.'],sign]},
-agreement:{label:'Employment agreement',use:['date','sal','name','addr','job','start','pay','per','sched','benefits','notice','months','duties'],make:[['t','EMPLOYMENT AGREEMENT'],
+agreement:{label:'Employment agreement',use:['date','sal','name','addr','job','start','pay','per','sched','notice','months','duties'],make:[['t','EMPLOYMENT AGREEMENT'],
  ['p',`This Employment Agreement is made on {date} between ${CO.name} (“the Company”) and {full} (“the Employee”).`],
  ['parties',`<div><b>EMPLOYER:</b>\n${CO.name}\n${CO.street}\n${CO.city}</div><div><b>EMPLOYEE:</b>\n{name}\n{addr}</div>`],
  ['p',`{name} agrees to work for ${CO.name} as a <b>{job}</b>, starting on {start}, on the terms below.`],
@@ -121,7 +133,6 @@ agreement:{label:'Employment agreement',use:['date','sal','name','addr','job','s
  ['p',`I, {name}, accept employment with ${CO.name} on the following terms and conditions.`],
  ['n','<b>Duties.</b> The main duties of {name} are: {duties}. The Company may change these duties to suit the needs of the business.'],
  ['n','<b>Pay.</b> The Company will pay {name} <b>{pay}</b> per {per}, paid {sched} by direct deposit, less deductions required by law.'],
- ['n','<b>Benefits.</b> {benefits}.'],
  ['n','<b>Business expenses.</b> The Company will reimburse {name} for reasonable business expenses, including approved travel, when they are approved in advance and supported by receipts.'],
  ['n','<b>Client assignments.</b> {name} may be assigned to work for the Company’s clients. {name} will follow the client’s reasonable site, safety and conduct rules, and remains an employee of the Company at all times.'],
  ['n','<b>Confidential information.</b> {name} will protect confidential information belonging to the Company and its clients, use it only for assigned work, and return it when employment ends.'],
@@ -132,19 +143,8 @@ agreement:{label:'Employment agreement',use:['date','sal','name','addr','job','s
  ['n','<b>Protected rights.</b> Nothing in this agreement stops {name} from discussing pay, benefits or working conditions, or from reporting a concern to a government agency.'],
  ['n','<b>General terms.</b> The laws of the State of Texas govern this agreement. It may be changed only in writing signed by both sides. If one part cannot be enforced, the rest still applies.'],
  ['p','I, {name}, have read and understood this agreement, and I agree to its terms.'],both]},
-control:{label:'Supervision and control statement',use:['date','sal','name','job','boss','place'],make:[meta,['t',`${CO.name} Right of Control over {name} (Employee)`],
- ['p',`{full} is employed by ${CO.name} (“the Company”) as a {job}. The work location is {place}.`],
- ['n','{name} works under the supervision and control of the Company for as long as {name} is employed by the Company.'],
- ['n','The supervisor of {name} at the Company is {boss}. {name} will speak or write to the supervisor at least once a week about progress on assigned work.'],
- ['n','The Company supervises and monitors the work of {name}, and may ask {name} for regular written reports.'],
- ['n','{name} may be asked to assist the staff of other companies. Only the Company has the right to control the work of {name} day to day.'],
- ['n','When {name} works at a client’s location, {name} continues to report to the Company’s supervisor.'],
- ['n','Only the Company hires and pays {name}, and only the Company may end the employment of {name}.'],
- ['n','The Company reviews the performance of {name} regularly, based on the work produced.'],
- ['n','The Company provides {name} with the tools and equipment the work requires, including a computer, where they are not already available at the work location.'],
- ['n','The Company may assign additional duties to {name}.'],
- ['n','The Company decides the working hours, length of assignment, benefits and method of payment for {name}, and whether to hire anyone to assist {name}.'],
- ['p','By signing below, {name} and the Company confirm that this statement is accurate.'],both]},
+control:{label:'Right of control statement',use:['date','sal','name','job','place'],make:[meta,['t',`${CO.name} Right of Control over {name} (Employee)`],
+ ['p',`{full} is employed by ${CO.name} (“the Company”) as a {job}. The work location is {place}.`],...CONTROL,['emp']]},
 verify:{label:'Employment verification (current employee)',use:['date','to','sal','name','job','type','start','duties'],make:[meta,['t','{to}'],['p','<b>Subject:</b> Employment verification of {full}'],
  ['p',`This letter confirms that {full} is currently employed by ${CO.name} as {job}. This is a {typelow} position, and the employment began on {start}.`],
  ['p','As a {job}, {name} is responsible for: {duties}.'],['p','If you need more information, please contact me at {signerPhone} or {signerEmail}.'],sign]},
@@ -173,7 +173,6 @@ const val=k=>{const v=(V[k]||'').trim();
  if(k==='typelow')return V.type.toLowerCase();
  if(k==='addrline')return (V.addr||'').trim().split('\n').map(s=>s.trim()).filter(Boolean).join(', ');
  if(k==='duties')return v.replace(/\s*\n\s*/g,'; ').replace(/[.;\s]+$/,'');
- if(k==='benefits')return v.replace(/[.\s]+$/,'');
  return F[k][1]==='date'?longDate(v):v};
 const LABEL={full:'Employee full name',addrline:'Employee address',typelow:'Employment type',pay:'Pay'};
 const blankName=k=>'['+(LABEL[k]||F[k][0])+']';
@@ -190,6 +189,7 @@ function build(){let n=0;blocks=[];
   else if(t==='n')blocks.push(node('n',`<i>${++n}.</i><div contenteditable="true">${x}</div>`));
   else if(t==='one')blocks.push(node('p','Sincerely,'),node('sg one',`<div><div class="l"></div><b>{signer}</b><span>{signerTitle}</span><span>${CO.name}</span></div>`));
   else if(t==='both')blocks.push(node('sg',`<div><b>For ${CO.name}</b><div class="l"></div><span>{signer}</span><span>{signerTitle}</span><div class="d">Date</div></div><div><b>Employee</b><div class="l"></div><span>{name}</span><span>{job}</span><div class="d">Date</div></div>`));
+  else if(t==='emp')blocks.push(node('sg','<div><div class="l"></div><span>{name}</span><span>Employee</span></div><div><div class="l"></div><span>Date</span></div>'));
   else if(t==='body')blocks.push(...bodyBlocks());
   else blocks.push(node(t,x,t==='p'||t==='s'||t==='t'))}
  flow()}
@@ -201,7 +201,7 @@ function sheet(){const p=document.createElement('section');p.className='page';
 function flow(){const fit=$('#fit');fit.classList.toggle('sans',V.font.startsWith('Calibri'));fit.replaceChildren();let box;
  const next=()=>{const p=sheet();fit.append(p);box=p.querySelector('.txt')};next();
  paintInto(blocks);
- blocks.forEach((b,i)=>{box.append(b);if(b.offsetTop+b.offsetHeight>box.clientHeight&&box.children.length>1){
+ blocks.forEach((b,i)=>{if(b.classList.contains('brk')){next();return}box.append(b);if(b.offsetTop+b.offsetHeight>box.clientHeight&&box.children.length>1){
    const carry=[b];let prev=blocks[i-1];              // keep headings with their text, and a closing line with its signature
    while(prev&&prev.parentNode===box&&box.firstChild!==prev&&(prev.classList.contains('s')||(carry[0].classList.contains('sg')&&prev.classList.contains('p')&&carry.length<2))){carry.unshift(prev);prev=blocks[blocks.indexOf(prev)-1]}
    next();box.append(...carry)}});
