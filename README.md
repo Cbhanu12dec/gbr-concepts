@@ -29,3 +29,10 @@ Build command `npm run build`, output folder `dist`. The build writes one HTML f
 
 Messages go through Netlify Forms. In Netlify, turn on form detection under Forms, redeploy, then add an
 email notification for the `contact` form. Until detection is on, the form opens the visitor's email app instead.
+
+## Staff letters
+
+`/staff/letters` makes offer letters, agreements and other letters on the company letterhead. It needs a password:
+set `STAFF_PASSWORD` (12 characters or more) in Netlify under Environment variables, then redeploy. Until then it stays closed.
+Edit `staff/letters.html`, run `npm run letters`, and commit both files.
+Nothing typed into a letter leaves the browser.

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Letters | GBR Concepts LLC</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Archivo;src:url({{FONT}}) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+:root{--navy:#012650;--blue:#0471dd;--link:#0355a8;--body:#22384f;--soft:#4b6078;--pale:#e9f1f9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#d5e0eb;color:#0a2342;font:16px/1.5 Archivo,Arial,sans-serif}
+h1,h2,p,ol,dl,dd{margin:0;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* ---- controls ---- */
+.app{display:grid;grid-template-columns:400px minmax(0,1fr);min-height:100vh}
+.panel{background:#fff;padding:22px 24px 40px;height:100vh;overflow-y:auto;position:sticky;top:0}
+.panel>img{width:190px;display:block;margin-bottom:18px}
+.panel h1{font-size:25px;font-stretch:115%;font-weight:680;line-height:1.15;margin-bottom:14px}
+fieldset{border:0;margin:0;padding:18px 0;border-top:1px solid #0126502e;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+legend{float:left;width:100%;grid-column:1/-1;padding:0;font-size:17px;font-weight:680}
+label{display:grid;gap:4px;font-size:15px;font-weight:600;align-content:start}.w{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:44px;padding:8px 11px;font-size:16px;font-weight:440;background:#fff;border:1.5px solid #6d87a3;border-radius:8px}
+textarea{min-height:88px;resize:vertical}#f-body{min-height:220px}
+.hint{font-size:14px;color:var(--soft);grid-column:1/-1}
+.do{position:sticky;bottom:-40px;margin:0 -24px -40px;padding:16px 24px 20px;background:#fff;border-top:1px solid #0126502e;display:grid;gap:10px}
+.do button{min-height:48px;border-radius:9px;font-weight:640;cursor:pointer;border:1.5px solid transparent}
+#pdf{background:var(--blue);color:#fff}#pdf:hover{background:#0360bd}.do .mini{min-height:44px;background:#fff;border-color:#6d87a3;color:var(--link)}.mini:hover{background:var(--pale)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#left{font-size:15px;font-weight:600}#left.warn{color:#8a4b00}#left.ok{color:#17643a}
+.view{padding:28px;overflow:hidden}#fit{transform-origin:0 0;width:816px}
+@media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.panel{height:auto;position:static}.do{position:static;margin-bottom:-20px}.view{padding:16px}}
+/* ---- the sheet: US Letter at 96 px per inch ---- */
+.page{position:relative;width:816px;height:1056px;background:#fff;color:#10202f;overflow:hidden;margin-bottom:26px;box-shadow:0 12px 34px -14px #01265080;font-size:10.5pt;line-height:1.5}
+.top,.bot{position:absolute;left:0;width:816px;display:block}.top{top:0}.bot{bottom:0}
+.lg{position:absolute;left:72px;top:44px;width:250px}
+.ct{position:absolute;right:72px;top:43px;text-align:right;font-size:9pt;line-height:1.5;color:#22384f}
+.ct b{display:block;font-size:10pt;font-stretch:112%;font-weight:680;color:var(--navy)}
+.wm{position:absolute;left:158px;top:415px;width:500px}
+.ft{position:absolute;left:72px;right:200px;bottom:29px;font-size:8.5pt;color:#22384f;white-space:nowrap}.ft b{color:var(--navy)}
+.no{position:absolute;right:34px;bottom:14px;width:110px;text-align:right;font-size:8.5pt;font-weight:600;color:#fff}
+.txt{position:absolute;left:72px;right:72px;top:158px;height:790px}
+.txt>*{position:relative;margin-bottom:11px}
+.txt [contenteditable]:hover{background:#0471dd0f}.txt [contenteditable]:focus{outline:2px solid #0471dd80;outline-offset:3px}
+.t{font-size:15pt;font-stretch:114%;font-weight:700;color:var(--navy);text-align:center;line-height:1.2;padding:6px 0 8px}
+.s{font-size:11.5pt;font-weight:700;color:var(--navy);padding-top:5px;margin-bottom:6px!important}
+.meta{display:flex;justify-content:space-between;gap:24px;font-weight:600}.meta div:last-child{text-align:right}
+.to>span{display:block;white-space:pre-line}
+.kv{display:grid;grid-template-columns:150px 1fr;border-top:1px solid #7e9fc0}.kv>*{padding:5px 0;border-bottom:1px solid #cddeeb}.kv dt{color:#22384f}.kv dd{font-weight:650}
+.n{display:grid;grid-template-columns:28px 1fr}.n{margin-bottom:8px!important}.v[data-k=signerPhone]{white-space:nowrap}.n i{font-style:normal;font-weight:650;color:var(--navy)}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding-top:6px}.sg.one{grid-template-columns:1fr}
+.sg .l{border-bottom:1px solid #10202f;height:40px;margin-bottom:5px;max-width:290px}.sg b{display:block}.sg span{display:block}.sg .d{margin-top:12px;display:flex;align-items:end;gap:8px;max-width:290px}.sg .d::after{content:"";flex:1;border-bottom:1px solid #10202f}
+.v.e{background:#ffe9b8;border-radius:3px;padding:0 3px}
+@media print{@page{size:letter;margin:0}body{background:#fff}.panel{display:none}.app{display:block}.view{padding:0;overflow:visible;height:auto!important}#fit{transform:none!important}
+.page{margin:0;box-shadow:none;break-after:page;break-inside:avoid}.page:last-child{break-after:auto}.v.e{background:none;padding:0}
+.page,.page *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="app">
+<form class="panel" id="form" autocomplete="off">
+<img src="{{LOGO}}" alt="GBR Concepts LLC">
+<h1>Letters</h1>
+<label class="w">Letter<select id="kind"></select></label>
+<div id="sets"></div>
+<div class="do"><p id="left" role="status"></p><button type="button" id="pdf">Print or save as PDF</button>
+<div class="pair"><button type="button" class="mini" id="reset">Reset wording</button><button type="button" class="mini" id="clear">Clear this letter</button></div>
+<p class="hint" id="tip">Click any paragraph on the page to change its wording. Nothing you type here is sent anywhere.</p></div>
+</form>
+<main class="view" id="view" aria-label="Letter preview"><div id="fit"></div></main>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const CO={name:'GBR Concepts LLC',street:'5900 Balcones Drive, Ste 100',city:'Austin, TX 78731',phone:'(469) 908-1100',email:'info@gbrconceptsllc.com',web:'gbrconceptsllc.com'};
+
+/* ---- fields: id -> [label, type, starting value or options, full width] ---- */
+const F={
+ ein:['Company EIN','text',''],ev:['Enrolled in E-Verify?','select',['Yes','No']],everify:['E-Verify company ID','text',''],signer:['Signed by','text',''],signerTitle:['Their title','text',''],signerPhone:['Their phone','text',CO.phone],signerEmail:['Their email','text',CO.email],
+ date:['Letter date','date','today'],sal:['Title','select',['','Mr.','Ms.','Mx.','Dr.']],name:['Employee full name','text','',1],addr:['Employee address','area','',1],
+ job:['Job title','text','',1],type:['Employment type','select',['Full-time','Part-time','Contract']],start:['Start date','date',''],end:['Last working day','date',''],
+ pay:['Pay (for example $90,000)','text',''],per:['Paid per','select',['year','hour']],sched:['Pay schedule','select',['monthly','twice a month','every two weeks','weekly']],
+ place:['Work location','text','',1],boss:['Reports to','text','',1],benefits:['Benefits','area','',1],notice:['Notice period','select',['two weeks','three weeks','four weeks']],
+ months:['Client restriction','select',['12 months','6 months','24 months']],reply:['Reply needed by','date',''],duties:['Main duties','area','',1],
+ to:['Addressed to','text','To whom it may concern',1],subject:['Subject','text','',1],body:['Letter text','area','',1]};
+const COMPANY=['signer','signerTitle','signerPhone','signerEmail','ein','ev','everify'];
+
+/* ---- letters. {field} is filled in from the form ---- */
+const meta=['meta','<div>{date}</div><div>Company EIN: {ein}<span class="ev"><br>E-Verify company ID: {everify}</span></div>'];
+const day=['meta','<div>{date}</div>'];
+const to=['to','<span>{full}</span><span>{addr}</span>'];
+const sign=['one'],both=['both'];
+const LETTERS={
+offer:{label:'Offer letter',use:['date','sal','name','addr','job','type','start','pay','per','sched','place','boss','benefits','notice','months','reply'],make:[meta,['t','Offer of Employment'],to,
+ ['p','Dear {name},'],
+ ['p',`We are pleased to offer you the position of {job} with ${CO.name} (“the Company”). The main terms are below.`],
+ ['kv',[['Position','{job}'],['Employment type','{type}'],['Start date','{start}'],['Pay','{pay} per {per}, paid {sched}, less required deductions'],['Work location','{place}'],['Reports to','{boss}'],['Benefits','{benefits}']]],
+ ['s','Conditions of this offer'],
+ ['p','This offer depends on your completing Form I-9 and showing documents that prove your identity and your right to work in the United States.<span class="ev"> The Company takes part in E-Verify.</span>'],
+ ['p','You will also be asked to sign the Company’s Employment Agreement. If that agreement and this letter differ, the agreement applies.'],
+ ['s','Ending employment'],
+ ['p','Employment with the Company is at will. Either you or the Company may end it at any time, for any lawful reason. We ask that whoever ends it gives {notice} of written notice where possible. This request does not change the at-will nature of the employment.'],
+ ['s','Confidential information and clients'],
+ ['p','You agree to protect confidential information belonging to the Company and its clients, both during and after your employment, and to use it only for your work.'],
+ ['p','For {months} after your employment ends, you agree not to take direct or indirect employment with a Company client you were assigned to, unless the Company agrees in writing.'],
+ ['p','Nothing in this letter limits your right to discuss your own pay, benefits or working conditions, or to report a concern to a government agency.'],
+ ['s','Accepting this offer'],
+ ['p',`To accept, please sign below and return this letter to {signerEmail} by {reply}. Please keep a copy for your records. We look forward to working with you.`],both]},
+welcome:{label:'Welcome letter',use:['date','sal','name','addr','job','start','place','boss'],make:[day,to,['t','Welcome to GBR Concepts'],
+ ['p','Dear {name},'],['p',`Welcome to ${CO.name}. We are glad you chose to work with us, and we look forward to your joining as {job} on {start}.`],
+ ['p','You will report to {boss}, and your work location will be {place}. Your offer letter and employment agreement set out the terms of your role. Please keep copies of both.'],
+ ['p','On your first day, please bring original documents that show your identity and your right to work in the United States, so that we can complete Form I-9 with you.'],
+ ['p','We want this to be a good place to work. If something could be better, please tell us. You can reach me at {signerPhone} or {signerEmail} with any question before or after you start.'],
+ ['p','Congratulations, and welcome to the team.'],sign]},
+agreement:{label:'Employment agreement',use:['date','sal','name','addr','job','start','pay','per','sched','benefits','notice','months','duties'],make:[['t','Employment Agreement'],
+ ['p',`This Employment Agreement is made on {date} between ${CO.name} (“the Company”), ${CO.street}, ${CO.city}, and {full} (“the Employee”), {addrline}.`],
+ ['n','<b>Position.</b> The Company employs the Employee as {job}, starting on {start}. The main duties are: {duties}. The Company may change these duties to suit the needs of the business.'],
+ ['n','<b>Pay.</b> The Company will pay the Employee {pay} per {per}, paid {sched} by direct deposit, less deductions required by law.'],
+ ['n','<b>Benefits.</b> {benefits}.'],
+ ['n','<b>Business expenses.</b> The Company will reimburse reasonable business expenses, including approved travel, when the Employee has approval in advance and provides receipts.'],
+ ['n','<b>Client assignments.</b> The Employee may be assigned to work for the Company’s clients. The Employee will follow the client’s reasonable site, safety and conduct rules, and remains an employee of the Company at all times.'],
+ ['n','<b>Confidential information.</b> The Employee will protect confidential information belonging to the Company and its clients, use it only for assigned work, and return it when employment ends.'],
+ ['n','<b>Work product.</b> Work the Employee creates within the scope of this employment, including software, documents and inventions, belongs to the Company or its client as their contract provides. The Employee assigns to the Company any rights needed to give effect to this.'],
+ ['n','<b>Other work.</b> While employed, the Employee will not take other work that conflicts with this role or with a client assignment, unless the Company agrees in writing.'],
+ ['n','<b>Clients after employment.</b> For {months} after employment ends, the Employee will not work directly or indirectly for a Company client the Employee was assigned to during the last 12 months of employment, unless the Company agrees in writing.'],
+ ['n','<b>Ending employment.</b> Employment is at will. Either side may end it at any time, for any lawful reason. Each side is asked to give {notice} of written notice where possible, and the Employee will help hand over work in progress.'],
+ ['n','<b>Protected rights.</b> Nothing in this agreement stops the Employee from discussing pay, benefits or working conditions, or from reporting a concern to a government agency.'],
+ ['n','<b>General terms.</b> The laws of the State of Texas govern this agreement. It may be changed only in writing signed by both sides. If one part cannot be enforced, the rest still applies.'],
+ ['p','By signing below, both sides confirm that they have read, understood and agree to this agreement.'],both]},
+control:{label:'Supervision and control statement',use:['date','sal','name','job','boss','place'],make:[meta,['t','Supervision and Right to Control'],
+ ['p',`This statement describes how ${CO.name} (“the Company”) supervises the work of {full} (“the Employee”), {job}, whose work location is {place}.`],
+ ['n','The Employee works under the supervision and control of the Company for as long as the Company employs the Employee.'],
+ ['n','The Employee’s supervisor at the Company is {boss}. The Employee will speak or write to the supervisor at least once a week about progress on assigned work.'],
+ ['n','The Company supervises and monitors the Employee’s work, and may ask for regular written reports.'],
+ ['n','The Employee may be asked to assist the staff of other companies. Only the Company has the right to control the Employee’s day-to-day work.'],
+ ['n','When the Employee works at a client’s location, the Employee continues to report to the Company’s supervisor.'],
+ ['n','Only the Company hires and pays the Employee, and only the Company may end the employment.'],
+ ['n','The Company reviews the Employee’s performance regularly, based on the work produced.'],
+ ['n','The Company provides the tools and equipment the work requires, including a computer, where they are not already available at the work location.'],
+ ['n','The Company may assign additional duties to the Employee.'],
+ ['n','The Company decides the Employee’s working hours, length of assignment, benefits and method of payment, and whether to hire anyone to assist the Employee.'],
+ ['p','By signing below, both sides confirm that this statement is accurate.'],both]},
+verify:{label:'Employment verification (current employee)',use:['date','to','sal','name','job','type','start','duties'],make:[meta,['t','Employment Verification'],['p','{to},'],
+ ['p',`This letter confirms that {full} is currently employed by ${CO.name} as {job}. This is a {typelow} position, and the employment began on {start}.`],
+ ['p','The main duties of the role are: {duties}.'],['p','If you need more information, please contact me at {signerPhone} or {signerEmail}.'],sign]},
+relieve:{label:'Relieving letter (former employee)',use:['date','to','sal','name','job','start','end','duties'],make:[meta,['t','Relieving Letter and Confirmation of Employment'],['p','{to},'],
+ ['p',`This letter confirms that {full} was employed by ${CO.name} as {job} from {start} to {end}.`],
+ ['p','The last working day was {end}, and {full} has been relieved of all duties with the Company from the close of business on that date.'],
+ ['p','The main duties of the role were: {duties}.'],['p','We thank {name} for the work done during this time and wish {name} well.'],
+ ['p','If you need more information, please contact me at {signerPhone} or {signerEmail}.'],sign]},
+blank:{label:'Blank letterhead',use:['date','to','subject','body'],make:[day,['p','{to},'],['p','<b>Subject: {subject}</b>'],['body'],sign]}
+};
+
+/* ---- saved values: company details stay in this browser, letter details only in this tab ---- */
+const read=(s,k)=>{try{return JSON.parse(s.getItem(k)||'{}')}catch{return{}}},save=(s,k,v)=>{try{s.setItem(k,JSON.stringify(v))}catch{}};
+const now=new Date(),today=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+const start=k=>{const[,t,v]=F[k];return t==='select'?v[0]:v==='today'?today:v};
+let V={},kind='offer';
+const fresh=()=>Object.fromEntries(Object.keys(F).filter(k=>!COMPANY.includes(k)).map(k=>[k,start(k)]));
+V={...fresh(),...Object.fromEntries(COMPANY.map(k=>[k,start(k)])),...read(localStorage,'gbr-company'),...read(sessionStorage,'gbr-letter')};
+if(LETTERS[V._kind])kind=V._kind;
+const keep=()=>{save(localStorage,'gbr-company',Object.fromEntries(COMPANY.map(k=>[k,V[k]])));save(sessionStorage,'gbr-letter',{...Object.fromEntries(Object.entries(V).filter(([k])=>!COMPANY.includes(k))),_kind:kind})};
+
+/* ---- values as they appear in a letter ---- */
+const longDate=v=>v?new Date(v+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}):'';
+const val=k=>{const v=(V[k]||'').trim();
+ if(k==='full')return (V.name||'').trim()&&[V.sal,V.name.trim()].filter(Boolean).join(' ');
+ if(k==='typelow')return V.type.toLowerCase();
+ if(k==='addrline')return (V.addr||'').trim().split('\n').map(s=>s.trim()).filter(Boolean).join(', ');
+ if(k==='duties')return v.replace(/\s*\n\s*/g,'; ').replace(/[.;\s]+$/,'');
+ if(k==='benefits')return v.replace(/[.\s]+$/,'');
+ return F[k][1]==='date'?longDate(v):v};
+const LABEL={full:'Employee full name',addrline:'Employee address',typelow:'Employment type',pay:'Pay'};
+const blankName=k=>'['+(LABEL[k]||F[k][0])+']';
+const paint=()=>{const miss=new Set();document.querySelectorAll('.v').forEach(s=>{if(s.closest('.ev[hidden]'))return;const v=val(s.dataset.k);s.textContent=v||blankName(s.dataset.k);s.classList.toggle('e',!v);if(!v)miss.add(blankName(s.dataset.k).slice(1,-1))});
+ const l=$('#left');l.className=miss.size?'warn':'ok';l.textContent=miss.size?`Still blank: ${[...miss].join(', ')}`:'Every field is filled in.';return miss.size};
+
+/* ---- build and paginate ---- */
+const span=h=>h.replace(/\{(\w+)\}/g,(m,k)=>`<span class="v" data-k="${k}"></span>`);
+const node=(cls,html,edit)=>{const d=document.createElement(cls==='kv'?'dl':'div');d.className=cls;d.innerHTML=span(html);if(edit){d.contentEditable='true';d.spellcheck=true}return d};
+let blocks=[];
+function build(){let n=0;blocks=[];
+ for(const[t,x]of LETTERS[kind].make){
+  if(t==='kv')blocks.push(node('kv',x.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')));
+  else if(t==='n')blocks.push(node('n',`<i>${++n}.</i><div contenteditable="true">${x}</div>`));
+  else if(t==='one')blocks.push(node('p','Sincerely,'),node('sg one',`<div><div class="l"></div><b>{signer}</b><span>{signerTitle}</span><span>${CO.name}</span></div>`));
+  else if(t==='both')blocks.push(node('sg',`<div><b>For ${CO.name}</b><div class="l"></div><span>{signer}</span><span>{signerTitle}</span><div class="d">Date</div></div><div><b>Employee</b><div class="l"></div><span>{name}</span><span>{job}</span><div class="d">Date</div></div>`));
+  else if(t==='body')blocks.push(...bodyBlocks());
+  else blocks.push(node(t,x,t==='p'||t==='s'||t==='t'))}
+ flow()}
+const bodyBlocks=()=>{const ps=(V.body||'').split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);return (ps.length?ps:['']).map(s=>{const d=node('p bd',s?'':'{body}');if(s){d.textContent=s;d.style.whiteSpace='pre-wrap'}return d})};
+const TOP='<svg class="top" viewBox="0 0 816 150" height="150" aria-hidden="true"><path fill="#012650" d="M642 0h174v24H632.300z"/><path fill="#0471dd" d="M606 0h26l-9.700 24h-26zM572 0h18l-9.700 24h-18z"/><path fill="#0471dd" d="M72 132h260l-2.400 4H72z"/><path fill="#7e9fc0" d="M338 132h406v1.500H337.400z"/></svg>';
+const BOT='<svg class="bot" viewBox="0 0 816 72" height="72" aria-hidden="true"><path fill="#7e9fc0" d="M72 12h530v1.500H72z"/><path fill="#012650" d="M679 34h137v38H663.600z"/><path fill="#0471dd" d="M645 34h22l-15.400 38h-22zM613 34h16l-15.400 38h-16z"/></svg>';
+function sheet(){const p=document.createElement('section');p.className='page';
+ p.innerHTML=`${TOP}<img class="wm" src="{{MARK}}" alt=""><img class="lg" src="{{LOGO}}" alt="${CO.name}"><div class="ct"><b>${CO.name}</b>${CO.street}, ${CO.city}<br>${CO.phone}<br>${CO.email} | ${CO.web}</div><div class="txt"></div>${BOT}<div class="ft"><b>${CO.name}</b> | ${CO.street}, ${CO.city}</div><div class="no"></div>`;return p}
+function flow(){const fit=$('#fit');fit.replaceChildren();let box;
+ const next=()=>{const p=sheet();fit.append(p);box=p.querySelector('.txt')};next();
+ paintInto(blocks);
+ blocks.forEach((b,i)=>{box.append(b);if(b.offsetTop+b.offsetHeight>box.clientHeight&&box.children.length>1){
+   const carry=[b];let prev=blocks[i-1];              // keep headings with their text, and a closing line with its signature
+   while(prev&&prev.parentNode===box&&box.firstChild!==prev&&(prev.classList.contains('s')||(carry[0].classList.contains('sg')&&prev.classList.contains('p')&&carry.length<2))){carry.unshift(prev);prev=blocks[blocks.indexOf(prev)-1]}
+   next();box.append(...carry)}});
+ const pages=[...fit.children];pages.forEach((p,i)=>p.querySelector('.no').textContent=pages.length>1?`Page ${i+1} of ${pages.length}`:'');
+ paint();scale()}
+function paintInto(bs){bs.forEach(b=>{b.querySelectorAll('.ev').forEach(s=>s.hidden=V.ev==='No');b.querySelectorAll('.v').forEach(s=>s.textContent=val(s.dataset.k)||blankName(s.dataset.k))})}
+function scale(){const v=$('#view'),fit=$('#fit'),pad=parseFloat(getComputedStyle(v).paddingLeft)*2,k=Math.min(1.15,(v.clientWidth-pad)/816);fit.style.transform=`scale(${k})`;fit.style.marginLeft=Math.max(0,(v.clientWidth-pad-816*k)/2)+'px';v.style.height=fit.offsetHeight*k+pad+'px'}
+
+/* ---- form ---- */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const input=k=>{const[l,t,o,w]=F[k],a=`id="f-${k}" data-f="${k}"`,v=V[k]??'';
+ return `<label class="${w?'w':''}">${l}${t==='select'?`<select ${a}>${o.map(x=>`<option value="${x}"${x===v?' selected':''}>${x||'None'}</option>`).join('')}</select>`:t==='area'?`<textarea ${a}>${esc(v)}</textarea>`:`<input ${a} type="${t}" value="${esc(v)}">`}</label>`};
+function sets(){$('#sets').innerHTML=`<fieldset><legend>This letter</legend>${LETTERS[kind].use.map(input).join('')}</fieldset><fieldset><legend>Company details</legend><p class="hint">Saved in this browser for next time.</p>${COMPANY.map(input).join('')}</fieldset>`}
+$('#kind').innerHTML=Object.entries(LETTERS).map(([k,l])=>`<option value="${k}">${l.label}</option>`).join('');$('#kind').value=kind;
+let wait;
+$('#form').addEventListener('submit',e=>e.preventDefault());
+$('#form').addEventListener('input',e=>{const k=e.target.dataset.f;if(!k)return;V[k]=e.target.value;keep();clearTimeout(wait);wait=setTimeout(()=>{if(k==='body'){const i=blocks.findIndex(b=>b.classList.contains('bd')),n=blocks.filter(b=>b.classList.contains('bd')).length;blocks.splice(i,n,...bodyBlocks())}flow()},180)});
+$('#kind').addEventListener('change',e=>{kind=e.target.value;keep();sets();build()});
+$('#fit').addEventListener('focusout',()=>flow());
+$('#fit').addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
+$('#reset').onclick=build;
+$('#clear').onclick=()=>{V={...V,...fresh()};keep();sets();build()};
+const title=document.title;
+addEventListener('beforeprint',()=>{document.title=[CO.name,LETTERS[kind].label.replace(/ \(.*/,''),V.name.trim()].filter(Boolean).join(' - ')});
+addEventListener('afterprint',()=>{document.title=title;scale()});
+$('#pdf').onclick=()=>{document.activeElement?.blur();print()};
+new ResizeObserver(scale).observe($('#view'));
+sets();document.fonts.load('16px Archivo').finally(build);
+}
+</script>
+</body>
+</html>
