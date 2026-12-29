@@ -9,7 +9,7 @@ const sections = [
     <>
       <p>Most of what we hold is information you choose to send us:</p>
       <ul className="ticks">
-        <li>Your name, work email, organization and message when you use the contact form</li>
+        <li>Your name, work email, organization, message and any files you attach when you use the contact form</li>
         <li>Your email address, phone number and anything you tell us when you email, call or text</li>
         <li>Your resume and work history if you contact us about a job</li>
       </ul>

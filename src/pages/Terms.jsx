@@ -22,7 +22,7 @@ const sections = [
     </>
   ) },
   { id: 'what-you-send-us', title: 'What you send us', body: (
-    <p>Please don’t send confidential information until we have a written confidentiality agreement with you. Our <Link to="/privacy-policy">Privacy Policy</Link> explains how we handle personal information.</p>
+    <p>Please don’t send or attach confidential information until we have a written confidentiality agreement with you. Our <Link to="/privacy-policy">Privacy Policy</Link> explains how we handle personal information.</p>
   ) },
   { id: 'calls-and-texts', title: 'Phone calls and text messages', body: (
     <>

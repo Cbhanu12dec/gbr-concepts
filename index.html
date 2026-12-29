@@ -16,8 +16,9 @@
   <body>
     <!-- Netlify reads this copy of the form at deploy time. The visible form is src/components/ContactForm.jsx;
          keep the field names the same in both. -->
-    <form id="netlify-contact" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <input name="bot-field" /><input name="name" /><input type="email" name="email" /><input name="organization" /><input name="topic" /><textarea name="message"></textarea>
+    <form id="netlify-contact" name="contact" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" /><input name="name" /><input type="email" name="email" /><input name="organization" /><input name="topic" /><input name="subject" /><textarea name="message"></textarea>
+      <input type="file" name="attachment-1" /><input type="file" name="attachment-2" /><input type="file" name="attachment-3" />
     </form>
     <noscript>GBR Concepts LLC, IT consulting. This site needs JavaScript. Email info@gbrconceptsllc.com or call (469) 908-1100.</noscript>
     <div id="root"></div>

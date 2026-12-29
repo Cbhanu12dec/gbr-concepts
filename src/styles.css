@@ -1286,3 +1286,15 @@ footer {
 @media (max-width: 960px) { .foot { grid-template-columns: repeat(2, minmax(0, 1fr)) max-content; } .foot > :first-child { grid-column: 1 / -1; } }
 @media (max-width: 700px) { .foot { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr); gap: 32px 24px; } }
 @media (max-width: 560px) { .foot { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== Contact form attachments ===== */
+.attach { display: grid; gap: 8px; justify-items: start; }
+.attach > span { font-weight: 600; font-size: 16px; }
+.btn.pick { min-height: 46px; padding: 0 20px; background: #fff; color: #0355a8; border-color: #6d87a3; font-size: 16px; }
+.btn.pick:hover { background: var(--mist); }
+.attach ul { width: 100%; display: grid; gap: 6px; }
+.attach li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 2px 4px 2px 14px; border-radius: 10px; background: #ffffffd9; font-size: 16px; }
+.attach li span { overflow-wrap: anywhere; }
+.attach li button { flex: none; min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-weight: 600; color: #0355a8; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.warn { font-size: 16px; font-weight: 600; color: #9b1c1c; }
+.warn:empty { display: none; }
