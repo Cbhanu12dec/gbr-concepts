@@ -160,6 +160,10 @@ a {
   }
 }
 
+/* display rules on form and label must never reveal hidden elements */
+[hidden] {
+  display: none !important;
+}
 /* ===== Navigation ===== */
 .skip {
   position: absolute;
